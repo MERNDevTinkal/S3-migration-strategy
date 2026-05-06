@@ -1,0 +1,181 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #102a43;
+  background: linear-gradient(145deg, #f7fbff 0%, #ebf4ff 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 12px 22px rgba(16, 42, 67, 0.08);
+}
+
+.auth-card {
+  max-width: 460px;
+  margin: 3rem auto;
+}
+
+.top-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+
+input,
+textarea,
+button {
+  font: inherit;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #bcccdc;
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  background: #0b69ff;
+  color: #fff;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #5c677d;
+}
+
+.row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cards-grid {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.post-card {
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  padding: 0.8rem;
+  cursor: pointer;
+}
+
+.post-card.active {
+  border-color: #0b69ff;
+  box-shadow: 0 0 0 2px rgba(11, 105, 255, 0.2);
+}
+
+.error {
+  color: #d90429;
+  margin: 0;
+}
+
+.file-list p {
+  margin: 0.15rem 0;
+  font-size: 0.92rem;
+}
+
+.image-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+  gap: 0.5rem;
+}
+
+.preview-image,
+.card-image {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d9e2ec;
+  object-fit: cover;
+}
+
+.preview-image {
+  height: 90px;
+}
+
+.card-image {
+  height: 140px;
+  margin-bottom: 0.4rem;
+}
+
+.file-links {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.media-box {
+  width: 100%;
+  height: 220px;
+  border: 1px solid #d9e2ec;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f6f9fc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.media-image,
+.media-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.media-audio {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .top-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

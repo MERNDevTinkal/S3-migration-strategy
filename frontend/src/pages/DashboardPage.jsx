@@ -12,6 +12,18 @@ import {
 import { loadProfile, logoutUser } from "../store/slices/authSlice";
 
 const SERVER_URL = (import.meta.env.VITE_SERVER_URL || "http://localhost:5000").replace(/\/$/, "");
+const getAttachmentUrl = (file) => {
+  if (file?.s3Url) {
+    return file.s3Url;
+  }
+
+  if (file?.path?.startsWith("http")) {
+    return file.path;
+  }
+
+  return `${SERVER_URL}${file?.path || ""}`;
+};
+
 const publicMedia = {
   images: [
     "/image/clay-banks-YZZgAMftFuQ-unsplash.jpg",
@@ -266,13 +278,13 @@ const DashboardPage = () => {
                       <div key={`${post._id}-${file.fileName || index}`}>
                         {file.mimeType?.startsWith("image/") && (
                           <img
-                            src={`${SERVER_URL}${file.path}`}
+                            src={getAttachmentUrl(file)}
                             alt={file.originalName || "Attachment image"}
                             className="card-image"
                           />
                         )}
                         <a
-                          href={`${SERVER_URL}${file.path}`}
+                          href={getAttachmentUrl(file)}
                           target="_blank"
                           rel="noreferrer"
                           onClick={(event) => event.stopPropagation()}

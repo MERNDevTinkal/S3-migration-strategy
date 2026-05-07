@@ -25,6 +25,7 @@ const postSchema = new mongoose.Schema(
         fileName: String,
         mimeType: String,
         size: Number,
+        s3Url: String,
         path: String
       }
     ]
